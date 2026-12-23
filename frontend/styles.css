@@ -485,3 +485,8 @@ button.cell:hover { transform: translateY(-2px); }
 .topbar-actions { flex-wrap: wrap; }
 
 .guide-shot { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 10px 0; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-logo { width: 56px; height: 56px; flex: none; border-radius: 16px; background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 28px; font-weight: 800; box-shadow: var(--shadow); }
+.brand-logo-en { color: #bae6fd; }
+#drawHint { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.55; }
