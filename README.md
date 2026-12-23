@@ -1,62 +1,63 @@
 # Bilingual Digit Recognizer (Bangla & English)
 
-A Machine Learning pipeline developed using **Weka** to recognize handwritten numerals for both **Bangla (০-৯)** and **English (0-9)**.
+Recognises handwritten **Bangla (০–৯)** and **English (0–9)** digits drawn in
+the browser, trained on the original project's own **421 images**
+(21 per digit). This is a modernised rebuild of the 2025 AI Lab project
+(Java Swing + Weka); the original code, report and dataset are kept in
+`legacy/` and `dataset/`.
 
----
+## Run it
 
-## 📌 Project Overview
-This project focuses on the classification of bilingual handwritten digits. It covers the entire machine learning lifecycle:
-1. **Data Preprocessing & Feature Extraction:** Converting raw handwritten digit images into structured ARFF (Attribute-Relation File Format) with normalized pixel intensities ($28 \times 28$ grayscale format).
-2. **Model Training & Evaluation (Weka GUI):** Benchmarking multiple ML algorithms (e.g., Random Forest, Naive Bayes, Multilayer Perceptron) to find the optimal decision boundary.
-3. **Model Serialization:** Exporting the best-performing classifier as a `.model` file for offline/real-time inference.
-4. **Prediction / Inference:** Loading the serialized model to classify unseen digit samples.
+Double-click **`START-DIGIT-RECOGNIZER.bat`** (Windows). The browser opens
+by itself; nothing needs to be installed beyond Python 3.
+Or manually: `python backend/app.py` then open http://127.0.0.1:8767/
 
----
+## What it does
 
-## 📊 Pipeline & Methodology
+- Draw with mouse or finger, or upload an image of a digit.
+- Prediction with **top-3 guesses** and confidence bars.
+- Shows the **closest training images**, so you can see why it guessed that.
+- **Teach mode:** tap the correct digit and your drawing is saved to
+  `data/learned.json` and used immediately — the app improves with use.
+- Bilingual **user guide**, **guided tour**, quiz, dark mode, and a full
+  English/Bangla language toggle.
 
-### 1. Dataset & Attributes
-- **Input:** $28 \times 28$ grayscale pixel values (784 attributes representing normalized pixel intensities).
-- **Classes:** 
-  - English Digits: `0, 1, 2, ..., 9`
-  - Bangla Digits: `০, ১, ২, ..., ৯`
+## How it works, honestly
 
-### 2. Model Training in Weka
-- Imported the `.arff` dataset into **Weka Explorer**.
-- Applied 10-Fold Cross-Validation.
-- Compared classifiers based on **Accuracy, Precision, Recall, and F1-Score**.
-- Saved the best-performing model as a serialized Weka model file in `/models`.
+The original pipeline shrank the whole 250×350 canvas to 28×28 without
+cropping or centring, so the same digit landed on different pixels every
+time. Measured on the original data with leave-one-out testing, that
+approach scores about **27%**.
 
----
+This version crops to the digit, centres it, shrinks to 28×28, blurs the
+thin strokes, and compares against all 421 templates (each also shifted in
+seven directions for position tolerance) with a distance-weighted
+3-nearest-neighbour vote. Leave-one-out accuracy on the same data:
+about **68%**. The dataset is small (21 images per digit), so expect
+roughly 7 out of 10 correct at first, improving as you teach it your
+handwriting. No accuracy beyond what was measured is claimed.
 
-## 📂 Repository Structure
+## Audit notes (what was wrong with the old folder)
+
+- The Swing GUI loaded `Models/ok.model`, which was missing from the
+  folder, and used a hard-coded `D:\Student\...` path.
+- 12 ARFF files were really 3 datasets; 8 model files were all
+  RandomForest with duplicate pairs; no accuracy was recorded anywhere.
+- Duplicates, `.git`, NetBeans build output and copied images were removed
+  in this rebuild; originals that matter are preserved in `legacy/`.
+
+## Layout
 
 ```text
-├── arff/                 # Extracted dataset files in Weka ARFF format
-├── images/               # Raw handwritten digit image datasets (Bangla & English)
-├── Models/               # Trained and serialized Weka classification models (.model)
-├── src/                  # Java source code (image processing, GUI, inference)
-├── Project report.pdf    # Detailed academic lab project report & findings
-├── test_digit.jpg        # Sample test image used for real-time inference
-├── weka.jar              # Weka Machine Learning library dependency
-└── README.md             # Project documentation
-
----
-
-## 🚀 How to Reproduce / Run
-
-### Option A: Using Weka GUI (No Coding Required)
-1. Open **Weka GUI Chooser** and select **Explorer**.
-2. Go to the **Preprocess** tab and load `dataset/sample.arff`.
-3. Switch to the **Classify** tab.
-4. Right-click on the result list area $\to$ **Load model** $\to$ select the model from `models/`.
-5. Under *Test options*, select **Supplied test set** to evaluate unseen samples or test data.
-
-### Option B: Using Code (Inference)
-If running via Java/Command Line:
-```bash
-# Load model and evaluate on test instances
-java -cp weka.jar weka.classifiers.meta.FilteredClassifier -l models/your_model.model -T dataset/test.arff
+├── START-DIGIT-RECOGNIZER.bat   one-click start on Windows
+├── USER-GUIDE.md                bilingual user guide (English + Bangla)
+├── backend/app.py               tiny standard-library server + teach storage
+├── frontend/                    draw canvas, prediction, guide, tour, quiz
+│   └── templates.json           421 preprocessed training templates
+├── dataset/images/              the original 421 training images
+├── legacy/                      original Java, ARFF, report, old README
+└── screenshots/app.png
+```
 
 ## Author
 

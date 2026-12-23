@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilingual Digit Recognizer — বাংলা ও English</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Bilingual Digit Recognizer</h1>
+    <p class="subtitle">Draw a Bangla (০–৯) or English (0–9) digit — the app recognises it from your own 421 training images.</p>
+  </div>
+  <div class="topbar-actions">
+    <span id="statusPill" class="status-pill"><span class="dot"></span>Loading model…</span>
+    <button id="guideBtn" class="btn" type="button">User guide</button>
+    <button id="tourBtn" class="btn" type="button">Guided tour</button>
+    <button id="langBtn" class="btn" type="button">বাংলা</button>
+    <button id="themeToggle" class="btn btn-ghost" type="button">Dark mode</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="lab-guide" id="labGuide"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="drawTitle">Draw here</h2>
+        <span class="hint" id="drawHint">Mouse or finger. Prediction updates when you lift the pen.</span>
+      </div>
+      <canvas id="drawCanvas" width="420" height="420" aria-label="Drawing canvas"></canvas>
+      <div class="controls">
+        <label><span id="brushLabel">Brush</span>
+          <input id="brushSize" type="range" min="6" max="34" value="17">
+        </label>
+        <button id="undoBtn" class="btn btn-small" type="button">Undo stroke</button>
+        <button id="clearBtn" class="btn btn-small" type="button">Clear</button>
+        <label class="btn btn-small upload-label">
+          <span id="uploadLabel">Upload image</span>
+          <input id="uploadInput" type="file" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="processed-row">
+        <canvas id="processedCanvas" width="112" height="112" aria-label="Processed 28 by 28 image"></canvas>
+        <p class="hint" id="processedHint">This is what the model sees: your digit cropped, centred and shrunk to 28×28 — the step the original project was missing.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="resultTitle">Prediction</h2>
+        <span class="hint" id="learnedHint"></span>
+      </div>
+      <div id="bigPrediction" class="big-prediction">?</div>
+      <p id="predictionText" class="prediction-text">Draw a digit to begin.</p>
+      <div id="topList" class="top-list"></div>
+
+      <h3 id="nearestTitle">Closest training images</h3>
+      <div id="nearestRow" class="nearest-row"></div>
+
+      <h3 id="teachTitle">Wrong? Teach it</h3>
+      <p class="hint" id="teachHint">Tap the correct digit. Your drawing is saved and used next time, so the app keeps improving.</p>
+      <div id="teachGrid" class="teach-grid"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="explainTitle">How it works</h2>
+      <button id="banglaBtn" class="btn btn-small" type="button">বাংলায় বুঝাও</button>
+    </div>
+    <p id="explanation" class="explanation"></p>
+  </section>
+
+  <section class="panel quiz-panel">
+    <div class="panel-head">
+      <h2 id="quizTitle">Check yourself</h2>
+      <span class="hint" id="quizHint">One small question.</span>
+    </div>
+    <p id="quizQuestion" class="quiz-question"></p>
+    <div id="quizOptions" class="quiz-options"></div>
+    <p id="quizFeedback" class="quiz-feedback" hidden></p>
+  </section>
+</main>
+
+<footer class="footer">
+  Bilingual Digit Recognizer &middot; Bangla and English handwritten digits &middot; trained on 421 images<br>Developed by <strong>Md. Al Mamud</strong> &copy; 2026
+</footer>
+
+<div class="guide-overlay" id="guideOverlay" hidden>
+  <div class="guide-modal" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <h2 id="guideTitle">User guide</h2>
+      <div class="head-actions">
+        <button id="guideLangBtn" class="btn btn-small" type="button">বাংলা</button>
+        <button id="guideCloseBtn" class="btn btn-small" type="button">Close</button>
+      </div>
+    </div>
+    <div id="guideBody" class="guide-body"></div>
+  </div>
+</div>
+
+<div class="tour-banner" id="tourBanner" hidden>
+  <div><strong id="tourTitle"></strong><p id="tourText"></p></div>
+  <div class="tour-actions">
+    <button id="tourBackBtn" class="btn btn-small" type="button">Back</button>
+    <button id="tourNextBtn" class="btn btn-primary btn-small" type="button">Next</button>
+    <button id="tourEndBtn" class="btn btn-ghost btn-small" type="button">End tour</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
