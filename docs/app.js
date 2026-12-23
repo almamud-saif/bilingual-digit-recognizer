@@ -337,7 +337,7 @@ async function teach(label) {
 const TEXT = {
   en: {
     drawTitle: "Draw here",
-    drawHint: "Mouse or finger. Prediction updates when you lift the pen.",
+    drawHint: "Draw BIG and clear, filling the box. Big digits are recognised much better, small drawings often give wrong answers.",
     brush: "Brush", undo: "Undo stroke", clear: "Clear", upload: "Upload image",
     processed: "This is what the model sees: your digit cropped, centred and shrunk to 28×28 — the step the original project was missing.",
     result: "Prediction", nearest: "Closest training images",
@@ -364,7 +364,7 @@ const TEXT = {
   },
   bn: {
     drawTitle: "এখানে আঁকো",
-    drawHint: "Mouse বা আঙুল দিয়ে। কলম তুললেই prediction update হবে।",
+    drawHint: "বড় করে স্পষ্টভাবে আঁকো, পুরো box জুড়ে। বড় করে আঁকলে ভালো চেনে, ছোট করে আঁকলে ভুল answer বেশি দেয়।",
     brush: "Brush", undo: "শেষ দাগ বাদ দাও", clear: "মুছে ফেলো", upload: "ছবি upload করো",
     processed: "Model এটাই দেখে: তোমার digit crop করে, মাঝখানে এনে 28×28 করা — আসল project-এ এই ধাপটাই ছিল না।",
     result: "Prediction", nearest: "সবচেয়ে কাছের training ছবি",
