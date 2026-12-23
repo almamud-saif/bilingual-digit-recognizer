@@ -47,6 +47,15 @@ async function loadModel() {
       features: Float32Array.from(s.features),
     }));
   } catch (e) { state.learned = []; }
+  try {
+    const saved = JSON.parse(localStorage.getItem("digit-recognizer-learned") || "[]");
+    for (const s of saved) {
+      if (s && s.label && Array.isArray(s.features) && s.features.length === 784) {
+        state.learned.push({ label: s.label, file: "taught by you",
+          features: Float32Array.from(s.features) });
+      }
+    }
+  } catch (e) { /* browser storage unavailable */ }
   rebuildIndex();
   $("statusPill").innerHTML = `<span class="dot"></span>${state.templates.length} training images` +
     (state.learned.length ? ` + ${state.learned.length} taught` : "");
@@ -304,20 +313,23 @@ async function teach(label) {
     return;
   }
   const sample = { label, features: [...state.features].map((v) => Math.round(v * 1000) / 1000) };
+  // Learn right away and remember in this browser, so teaching also
+  // works on the live demo where there is no backend server.
+  state.learned.push({ label, file: "taught by you", features: state.features });
   try {
-    const res = await fetch("/api/learn", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sample),
-    });
-    if (!res.ok) throw new Error("save failed");
-    state.learned.push({ label, file: "taught by you", features: state.features });
-    rebuildIndex(); updateLearnedHint(); runPrediction();
-    toast(state.bangla
-      ? `শিখে নিলাম: এটা ${labelName(label)}। পরেরবার মনে থাকবে।`
-      : `Learned: this is ${labelName(label)}. I will remember it.`);
-  } catch (e) {
-    toast(state.bangla ? "Save করা গেলো না।" : "Could not save that sample.");
-  }
+    const saved = JSON.parse(localStorage.getItem("digit-recognizer-learned") || "[]");
+    saved.push(sample);
+    localStorage.setItem("digit-recognizer-learned", JSON.stringify(saved.slice(-500)));
+  } catch (e) { /* still learned for this visit */ }
+  rebuildIndex(); updateLearnedHint(); runPrediction();
+  toast(state.bangla
+    ? `শিখে নিলাম: এটা ${labelName(label)}। এই browser-এ মনে থাকবে।`
+    : `Learned: this is ${labelName(label)}. I will remember it in this browser.`);
+  // If the local Python backend is running, save there too.
+  fetch("/api/learn", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(sample),
+  }).catch(() => {});
 }
 
 /* ---------- text, guide, tour, quiz ---------- */
