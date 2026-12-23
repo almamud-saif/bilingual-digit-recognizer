@@ -81,7 +81,7 @@ public class DigitDrawAndClassify extends JPanel {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Digit Recognition (Bangla/English)");
+            JFrame frame = new JFrame("Digit Recognition (Bangla/English) by Md. Al Mamud");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setLayout(new BorderLayout(10, 10));
             frame.getContentPane().setBackground(new Color(245, 245, 245));

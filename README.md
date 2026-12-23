@@ -57,3 +57,12 @@ If running via Java/Command Line:
 ```bash
 # Load model and evaluate on test instances
 java -cp weka.jar weka.classifiers.meta.FilteredClassifier -l models/your_model.model -T dataset/test.arff
+
+## Author
+
+**Md. Al Mamud**
+
+- GitHub: https://github.com/almamud-saif
+- Portfolio: https://mdalmamud.netlify.app
+
+Copyright (c) 2026 Md. Al Mamud. Released under the [MIT License](LICENSE); please keep the copyright notice when reusing this work.
