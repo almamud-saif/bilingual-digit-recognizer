@@ -481,7 +481,7 @@ function openGuide() {
   $("guideTitle").textContent = state.bangla ? "User guide — কীভাবে ব্যবহার করবে" : "User guide — how to use it";
   $("guideLangBtn").textContent = state.bangla ? "English" : "বাংলা";
   $("guideCloseBtn").textContent = state.bangla ? "বন্ধ করো" : "Close";
-  $("guideBody").innerHTML = GUIDE[lang()];
+  $("guideBody").innerHTML = GUIDE[lang()] + '<img class="guide-shot" src="screenshots/app.png" alt="Screenshot of the Bilingual Digit Recognizer">';
   $("guideOverlay").hidden = false;
 }
 function closeGuide() { $("guideOverlay").hidden = true; }

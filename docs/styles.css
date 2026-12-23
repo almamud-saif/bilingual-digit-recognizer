@@ -483,3 +483,5 @@ button.cell:hover { transform: translateY(-2px); }
 .teach-btn { min-width: 0; overflow: hidden; }
 .topbar { flex-wrap: wrap; gap: 14px; }
 .topbar-actions { flex-wrap: wrap; }
+
+.guide-shot { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 10px 0; }

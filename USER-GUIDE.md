@@ -9,7 +9,7 @@ press **User guide** at the top, or **Guided tour** to be walked through it.
 
 ### How to start
 
-1. Double-click **`START-DIGIT-RECOGNIZER.bat`**. The browser opens by itself.
+1. Open the live demo: https://almamud-saif.github.io/bilingual-digit-recognizer/ — or double-click **`START-DIGIT-RECOGNIZER.bat`** to run it on your own computer.
 2. Nothing needs to be installed beyond the Python already on the computer.
 3. Press **বাংলা** at the top to switch everything to Bangla.
 
@@ -71,3 +71,7 @@ exactly those cases.
 আসল dataset-এ প্রতি digit-এ মাত্র 21টা ছবি, তাই শুরুতে মোটামুটি
 **10টার মধ্যে 7টা** ঠিক আশা করো। দেখতে কাছাকাছি digit (যেমন বাংলা ৭
 আর English 7) সবচেয়ে বেশি গুলিয়ে যায়। শেখালে ঠিক এই ভুলগুলোই ঠিক হয়।
+
+![App screenshot](screenshots/app.png)
+
+Developed by **Md. Al Mamud**
